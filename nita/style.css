@@ -21,18 +21,15 @@
   --bg-paper: #f4efe6;
   --bg-sticky: #f7e9a3;
   --bg-polaroid: #faf8f3;
-  --bg-manila: #e5d9c3;
-  --bg-manila-hover: #ece2cf;
-  --manila-line: rgba(30, 27, 24, 0.06);
   --ink-manila: #1e1b18;
   --ink-manila-muted: #4b433a;
-  --border-manila: #c7b89c;
   --border-paper: #dcd2c0;
   --tape-tint: rgba(222, 208, 173, 0.58);
   --spine-shadow: rgba(20, 16, 10, 0.16);
 
   /* Records */
   --bg-record-tab: #22262d;
+
 
   /* Hero */
   --bg-hero-base: #12151a;
@@ -171,8 +168,7 @@ textarea:focus-visible {
 
 .nav-list {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
   list-style: none;
   margin: 0;
@@ -180,12 +176,12 @@ textarea:focus-visible {
 }
 
 .nav-list a {
-  display: inline-block;
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.9375rem;
   color: var(--text-light);
   text-decoration: none;
-  padding: 4px 12px;
+  padding: 12px;
   border-radius: var(--radius-control);
   transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease),
     border-color var(--dur-fast) var(--ease);
@@ -283,16 +279,6 @@ textarea:focus-visible {
   display: block;
 }
 
-.nav-list {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.nav-list a {
-  display: block;
-  padding: 12px;
-}
-
 @media (min-width: 640px) {
   .topbar {
     flex-wrap: nowrap;
@@ -309,7 +295,7 @@ textarea:focus-visible {
   }
 
   .nav-list {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
   }
 
@@ -589,7 +575,7 @@ textarea:focus-visible {
   gap: 24px;
 }
 
-/* Skills: manila exhibits on the red thread */
+/* Skills: plain notes hanging on the red thread, no cards */
 .skills-timeline {
   position: relative;
   counter-reset: exhibit;
@@ -597,14 +583,14 @@ textarea:focus-visible {
   margin: 0;
   padding: 8px 0;
   display: grid;
-  gap: 56px;
+  gap: 40px;
 }
 
 .skills-timeline::before {
   content: "";
   position: absolute;
-  top: 20px;
-  bottom: 20px;
+  top: 8px;
+  bottom: 8px;
   left: 12px;
   width: 2px;
   background-color: var(--accent-red);
@@ -614,20 +600,13 @@ textarea:focus-visible {
   counter-increment: exhibit;
   position: relative;
   margin-left: 40px;
-  color: var(--ink-manila);
-  background-color: var(--bg-manila);
-  background-image: repeating-linear-gradient(180deg, transparent 0 23px, var(--manila-line) 23px 24px);
-  border: 1px solid var(--border-manila);
-  border-radius: var(--radius-paper);
-  padding: 40px 24px 24px;
-  box-shadow: var(--shadow-paper);
-  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  padding-top: 28px;
 }
 
 .skills-timeline > li::before {
   content: "";
   position: absolute;
-  top: 20px;
+  top: 2px;
   left: -37px;
   width: 18px;
   height: 18px;
@@ -640,19 +619,11 @@ textarea:focus-visible {
 .skills-timeline > li::after {
   content: "Exhibit // 0" counter(exhibit);
   position: absolute;
-  top: 12px;
-  left: 24px;
-  right: 24px;
+  top: 0;
+  left: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--ink-manila-muted);
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--border-manila);
-}
-
-.skills-timeline > li:hover {
-  background-color: var(--bg-manila-hover);
-  box-shadow: var(--shadow-paper-lift);
+  color: var(--text-muted-light);
 }
 
 .skills-timeline > li h3 {
@@ -660,13 +631,13 @@ textarea:focus-visible {
   font-family: var(--font-mono);
   font-size: 1.0625rem;
   font-weight: 700;
-  color: var(--ink-manila);
+  color: var(--text-light);
 }
 
 .skills-timeline > li p {
   margin: 0;
   font-size: 0.9375rem;
-  color: var(--ink-manila-muted);
+  color: var(--text-muted-light);
 }
 
 @keyframes reveal-clue {
@@ -762,6 +733,154 @@ textarea:focus-visible {
   margin: 0;
   font-size: 0.9375rem;
   color: var(--text-muted-light);
+}
+
+/* ==========================================================================
+   Hobbies and goal
+   ========================================================================== */
+
+/* Goal: a photo background that fades into the page above and below, text on the calm left side */
+.goal-section {
+  padding-block: 128px;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(180deg, var(--bg-page) 0%, transparent 35%, transparent 65%, var(--bg-page) 100%),
+    linear-gradient(90deg, var(--hero-overlay-top) 0%, transparent 75%),
+    url("img/cita-bg.webp");
+  background-size: cover;
+  background-position: center;
+  border-top: 0;
+}
+
+.goal-content > * {
+  max-width: 28rem;
+}
+
+.goal-content h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-muted-light);
+}
+
+.goal-word {
+  margin: 4px 0 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-amber);
+}
+
+.goal-content p:last-child {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+/* Pin at the top centre of every snapshot */
+.snapshot::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background-color: var(--accent-red);
+  border: 2px solid var(--bg-paper);
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(20, 16, 10, 0.4);
+}
+
+/* Hobbies and likes: snapshots loop sideways forever. The second list is a hidden copy that
+   follows the first, so shifting both by one list width brings the row back to where it started. */
+.marquee {
+  --gap-marquee: 24px;
+  display: flex;
+  gap: var(--gap-marquee);
+  padding-block: 24px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.snapshot-track {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 100%;
+  gap: var(--gap-marquee);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: marquee-loop 50s linear infinite;
+}
+
+.marquee:hover .snapshot-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-loop {
+  to {
+    transform: translateX(calc(-100% - var(--gap-marquee)));
+  }
+}
+
+.snapshot {
+  --tilt: -1.5deg;
+  position: relative;
+  flex: 0 0 16rem;
+  padding: 12px 12px 20px;
+  color: var(--ink-manila);
+  background-color: var(--bg-polaroid);
+  box-shadow: var(--shadow-paper);
+  transform: rotate(var(--tilt));
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.snapshot:nth-child(even) {
+  --tilt: 1.2deg;
+}
+
+.snapshot:hover {
+  box-shadow: var(--shadow-paper-lift);
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.snapshot-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.snapshot-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.snapshot-caption {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 16px 4px 0;
+  font-size: 0.875rem;
+  color: var(--ink-manila-muted);
+}
+
+.snapshot-caption strong {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  color: var(--ink-manila);
+}
+
+.snapshot-kind {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-red);
 }
 
 /* ==========================================================================
@@ -878,27 +997,46 @@ textarea:focus-visible {
 .site-footer {
   border-top: 1px solid var(--border-dark);
   background-color: var(--bg-surface);
-  padding-block: 48px;
+  padding-top: 56px;
 }
 
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 48px;
 }
 
-.footer-copy {
+.footer-brand {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 24rem;
+}
+
+.footer-brand > * {
   margin: 0;
+}
+
+.footer-name {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.footer-tagline {
   color: var(--text-muted-light);
 }
 
+.footer-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
 .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+  display: grid;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -906,22 +1044,32 @@ textarea:focus-visible {
 
 .footer-links a {
   display: inline-block;
-  padding-block: 8px;
+  padding-block: 4px;
   font-size: 0.9375rem;
-  color: var(--text-light);
+  color: var(--text-muted-light);
   text-decoration-color: var(--border-dark-hover);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a[aria-current="page"] {
   color: var(--accent-amber);
   text-decoration-color: currentColor;
 }
 
-@media (min-width: 640px) {
-  .footer-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+.footer-copy {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--text-dark);
+  background-color: var(--accent-amber);
+}
+
+@media (min-width: 820px) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 72px;
   }
 }
 
@@ -967,6 +1115,19 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .snapshot-track {
+    animation: none;
+  }
+
+  .snapshot-track[aria-hidden="true"] {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
