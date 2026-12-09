@@ -14,6 +14,11 @@
   --nita: #eba6b8;
 
   --font-display: "Fraunces", Georgia, serif;
+  --error: #f2a08a;
+  --nav-bg: #26211e;
+  --nav-shadow: #00000066;
+  --nav-h: 5rem;
+
   --font-body: "Figtree", "Segoe UI", sans-serif;
 
   --radius: 1.25rem;
@@ -53,8 +58,8 @@ h3,
   display: grid;
   align-content: center;
   gap: 1.5rem;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
   padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -267,17 +272,17 @@ h3,
 }
 
 /* Projects */
-.projects,
+.section,
 .footer-inner {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
 }
 
-.projects {
+.section {
   padding-block: clamp(3rem, 8vw, 6rem);
 }
 
-.projects h2 {
+.section h2 {
   font-size: clamp(2rem, 5vw, 3.25rem);
 }
 
@@ -343,6 +348,11 @@ h3,
 }
 
 @media (min-width: 48rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 4rem;
+  }
+
   .project {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4rem;
@@ -351,6 +361,277 @@ h3,
   .project--flip .project-media {
     order: -1;
   }
+}
+
+/* Top navigation: a floating pill that stays near the top while scrolling; links scroll sideways on narrow screens */
+.topnav {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100% - 2.5rem, 44rem);
+  margin: 0.75rem auto;
+  padding: 0.5rem;
+  background-color: var(--nav-bg);
+  border-radius: 999px;
+  box-shadow: 0 0.75rem 2rem var(--nav-shadow);
+}
+
+.topnav-brand,
+.topnav-cta {
+  flex: none;
+  padding: 0.5rem 1.25rem;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: var(--text);
+  border-radius: 999px;
+  transition: background-color 160ms ease-out;
+}
+
+.topnav-brand:hover,
+.topnav-cta:hover {
+  background-color: var(--accent);
+}
+
+.topnav-links {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topnav-links a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.topnav-links a:hover {
+  color: var(--text);
+  background-color: var(--line);
+}
+
+/* Team: a table that reads as a roll call. Each member keeps the colour of their card as a bar
+   on the name; on narrow screens the rows stack and each cell names itself. */
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+  display: block;
+}
+
+table {
+  margin-top: 1rem;
+}
+
+thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+tbody tr {
+  --row: var(--muted);
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.row--ahdiyan {
+  --row: var(--ahdiyan);
+}
+
+.row--kevin {
+  --row: var(--kevin);
+}
+
+.row--nita {
+  --row: var(--nita);
+}
+
+th,
+td {
+  padding: 0.125rem 0 0.125rem 1rem;
+  text-align: left;
+}
+
+tbody th {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border-left: 0.25rem solid var(--row);
+}
+
+td {
+  margin-left: 0.25rem;
+}
+
+td::before {
+  content: attr(data-label) ": ";
+  color: var(--muted);
+}
+
+td a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+td a:hover {
+  text-decoration-color: var(--text);
+}
+
+@media (min-width: 48rem) {
+  table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tr {
+    display: table-row;
+  }
+
+  th,
+  td {
+    display: table-cell;
+    padding: 1.25rem 1.5rem 1.25rem 1rem;
+    vertical-align: middle;
+  }
+
+  thead th {
+    padding-block: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  tbody tr {
+    padding: 0;
+  }
+
+  tbody th {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  td {
+    margin: 0;
+  }
+
+  td::before {
+    content: none;
+  }
+}
+
+/* Contact form */
+.contact {
+  display: grid;
+  gap: 2rem;
+}
+
+.contact p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 36rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 500;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font: inherit;
+  background-color: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 0.75rem;
+}
+
+.field :is(input, select, textarea):user-invalid {
+  border-color: var(--error);
+}
+
+.field :is(input, select, textarea):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  accent-color: var(--accent);
+}
+
+.form button {
+  justify-self: start;
+  padding: 0.75rem 1.5rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.form button:hover {
+  background-color: var(--text);
+}
+
+.form button:active {
+  transform: scale(0.98);
 }
 
 /* Footer */
