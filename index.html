@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pilih salah satu dari tiga anggota tim untuk melihat portofolionya.">
+  <title>Pilih karakter: Portofolio Tim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/gateway.css">
+</head>
+
+<body>
+  <main>
+    <div class="stage">
+      <input class="sr-only" type="radio" name="pick" id="pick-1" aria-label="Tampilkan Ahdiyan">
+      <input class="sr-only" type="radio" name="pick" id="pick-2" aria-label="Tampilkan Kevin" checked>
+      <input class="sr-only" type="radio" name="pick" id="pick-3" aria-label="Tampilkan Nita">
+
+      <header class="intro">
+        <h1>Pilih karakter, lihat ceritanya</h1>
+        <p>Ganti karakter dengan panah, lalu pilih untuk mulai</p>
+      </header>
+
+      <ul class="roster">
+        <li style="--i: 0">
+          <a class="card card--ahdiyan" href="ahdiyan/index.html">
+            <span class="card-frame">
+              <img src="ahdiyan/img/pp_ahdiyan.webp" alt="Foto Muhamad Ahdiyan Khairul Anam" width="320" height="400">
+            </span>
+            <span class="card-body">
+              <span class="card-slot">Pemain 1</span>
+              <h2 class="card-name">Ahdiyan</h2>
+              <span class="card-role">Mahasiswa dan atlet olahraga</span>
+            </span>
+            <span class="card-cta">Pilih</span>
+          </a>
+        </li>
+
+        <li style="--i: 1">
+          <a class="card card--kevin" href="kevin/index.html">
+            <span class="card-frame">
+              <img src="kevin/img/profile.jpg.webp" alt="Foto Kevin Kornelius Nathaniel" width="320" height="400">
+            </span>
+            <span class="card-body">
+              <span class="card-slot">Pemain 2</span>
+              <h2 class="card-name">Kevin</h2>
+              <span class="card-role">Rekayasa perangkat lunak, IoT, dan Edge AI</span>
+            </span>
+            <span class="card-cta">Pilih</span>
+          </a>
+        </li>
+
+        <li style="--i: 2">
+          <a class="card card--nita" href="nita/index.html">
+            <span class="card-frame">
+              <img src="nita/img/profilenita.webp" alt="Foto Denita Nur Ramadhani" width="320" height="400">
+            </span>
+            <span class="card-body">
+              <span class="card-slot">Pemain 3</span>
+              <h2 class="card-name">Nita</h2>
+              <span class="card-role">Linux, web, dan desain UI/UX</span>
+            </span>
+            <span class="card-cta">Pilih</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="arrows">
+        <label class="arrow arrow--prev" for="pick-1" data-from="2"><span class="sr-only">Sebelumnya: Ahdiyan</span></label>
+        <label class="arrow arrow--prev" for="pick-2" data-from="3"><span class="sr-only">Sebelumnya: Kevin</span></label>
+        <label class="arrow arrow--next" for="pick-2" data-from="1"><span class="sr-only">Berikutnya: Kevin</span></label>
+        <label class="arrow arrow--next" for="pick-3" data-from="2"><span class="sr-only">Berikutnya: Nita</span></label>
+      </div>
+    </div>
+
+    <section id="proyek" class="projects" aria-labelledby="heading-proyek">
+      <h2 id="heading-proyek">Proyek kami</h2>
+
+      <div class="project-list">
+        <article class="project">
+          <div class="project-text">
+            <h3>Fire and Ice</h3>
+            <p>Game Scratch dengan satu karakter yang bisa berubah menjadi api atau es.</p>
+            <ul class="project-points">
+              <li>Satu karakter, dua wujud: api dan es</li>
+              <li>Wujud harus cocok dengan pijakannya</li>
+              <li>Dibuat dengan Scratch</li>
+            </ul>
+          </div>
+          <div class="project-media project-media--slot">
+            <p>Tangkapan layar game menyusul</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <h3>Portofolio Tim</h3>
+            <p>Tugas HTML: satu pintu masuk untuk tiga portofolio pribadi, dengan gaya pilih karakter.</p>
+            <ul class="project-points">
+              <li>Tiga halaman profil: Ahdiyan, Kevin, dan Nita</li>
+              <li>HTML dan CSS, tanpa JavaScript</li>
+              <li>Menyesuaikan layar dari ponsel sampai desktop</li>
+            </ul>
+          </div>
+          <div class="project-media project-media--slot">
+            <p>Tangkapan layar halaman menyusul</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-brand">Portofolio Tim</span> &copy; 2026</p>
+      <nav aria-label="Portofolio anggota">
+        <ul class="footer-links">
+          <li><a href="ahdiyan/index.html">Ahdiyan</a></li>
+          <li><a href="kevin/index.html">Kevin</a></li>
+          <li><a href="nita/index.html">Nita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>

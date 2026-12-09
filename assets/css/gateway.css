@@ -1,0 +1,404 @@
+/* Hallmark v2.0.0 · custom · genre playful · character-select gateway, flat trading cards on a warm graphite table */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, three portraits are the only imagery; removed the purple wash, rings and glass, no ratings or stats added since none are real */
+:root {
+  --bg: #161311;
+  --line: #f1e9df1f;
+  --text: #f1e9df;
+  --muted: #a89d92;
+  --ink: #1b1612;
+  --ink-soft: #4a3f36;
+
+  --accent: #9bd1b0;
+  --ahdiyan: var(--accent);
+  --kevin: #9cc3e0;
+  --nita: #eba6b8;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", sans-serif;
+
+  --radius: 1.25rem;
+  --pad: 0.75rem;
+  --gap: 1.5rem;
+  --card-w: clamp(14rem, 70vw, 17rem);
+  --container: 70rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.footer-brand {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Hero: headline, one sentence, and a three-card roster with the chosen person in the middle. */
+.stage {
+  --step: calc(var(--card-w) * 0.9 + var(--gap));
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.intro {
+  width: min(100% - 2.5rem, 44rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  text-wrap: balance;
+}
+
+.intro p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* Which person is in the middle: the checked radio sets --active, each card reads its distance --d from it. */
+.stage:has(#pick-1:checked) {
+  --active: 0;
+}
+
+.stage:has(#pick-2:checked) {
+  --active: 1;
+}
+
+.stage:has(#pick-3:checked) {
+  --active: 2;
+}
+
+/* All cards share one grid cell; distance from the middle sets position, size and fade. */
+.roster {
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: center;
+  padding-block: 1.5rem;
+  overflow-x: clip;
+}
+
+.roster > li {
+  --d: calc(var(--i) - var(--active));
+  --d2: calc(var(--d) * var(--d));
+  grid-area: 1 / 1;
+  width: var(--card-w);
+  opacity: calc(1 - var(--d2) * 0.45);
+  transform: translateX(calc(var(--d) * var(--step))) translateY(calc(var(--d2) * 1.5rem)) scale(calc(1 - var(--d2) * 0.2));
+  transition: transform 320ms ease-out, opacity 320ms ease-out, visibility 0s;
+}
+
+/* Cards two steps away are out of sight and out of reach; only the middle card can be opened. */
+.stage:has(#pick-1:checked) .roster > li:nth-child(3),
+.stage:has(#pick-3:checked) .roster > li:nth-child(1) {
+  visibility: hidden;
+  transition-delay: 0s, 0s, 320ms;
+}
+
+.card {
+  pointer-events: none;
+}
+
+.stage:has(#pick-1:checked) li:nth-child(1) .card,
+.stage:has(#pick-2:checked) li:nth-child(2) .card,
+.stage:has(#pick-3:checked) li:nth-child(3) .card {
+  pointer-events: auto;
+}
+
+/* Arrows sit on the roster's row, 2rem clear of the outer edge of the side cards (step x 2 + side card width + two arrows and two gaps). */
+.arrows {
+  grid-area: 2 / 1;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 3rem);
+  justify-content: space-between;
+  align-content: center;
+  justify-self: center;
+  width: min(100% - 2.5rem, calc(var(--step) * 2 + var(--card-w) * 0.8 + 10rem));
+  pointer-events: none;
+}
+
+.arrow {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background-color: var(--bg);
+  cursor: pointer;
+  pointer-events: auto;
+  visibility: hidden;
+  transition: background-color 160ms ease-out;
+}
+
+.arrow--prev {
+  grid-column: 1;
+}
+
+.arrow--next {
+  grid-column: 2;
+}
+
+.arrow::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid var(--text);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.arrow--prev::before {
+  transform: rotate(-135deg);
+}
+
+.arrow:hover {
+  background-color: var(--line);
+}
+
+.arrow:active {
+  transform: scale(0.96);
+}
+
+/* Each arrow only shows in the one state where it leads somewhere. */
+.stage:has(#pick-1:checked) .arrow[data-from="1"],
+.stage:has(#pick-2:checked) .arrow[data-from="2"],
+.stage:has(#pick-3:checked) .arrow[data-from="3"] {
+  visibility: visible;
+}
+
+.stage:has(input:focus-visible) .arrow {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* One card, three people: a modifier only swaps the solid colour. */
+.card {
+  --accent: var(--kevin);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--pad) 1rem;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--ink);
+  transition: transform 160ms ease-out;
+}
+
+.card--ahdiyan {
+  --accent: var(--ahdiyan);
+}
+
+.card--kevin {
+  --accent: var(--kevin);
+}
+
+.card--nita {
+  --accent: var(--nita);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card-frame {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--pad));
+}
+
+.card-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.card-slot,
+.card-role {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.card-name {
+  font-size: 2rem;
+}
+
+.card-cta {
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Projects */
+.projects,
+.footer-inner {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.projects {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.projects h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.project-list {
+  margin-top: 1rem;
+}
+
+/* Open rows on the table, no boxes: text on the left, a landscape image on the right. */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-text {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+
+.project h3 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.project p {
+  color: var(--muted);
+}
+
+/* A short accent dash marks each point. */
+.project-points {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-points li::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.project-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stand-in until a real screenshot replaces it. */
+.project-media--slot {
+  border: 1px dashed var(--line);
+}
+
+@media (min-width: 48rem) {
+  .project {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+
+  .project--flip .project-media {
+    order: -1;
+  }
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 2rem;
+  color: var(--muted);
+}
+
+.footer-brand {
+  color: var(--text);
+  font-size: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-links a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.footer-links a:hover {
+  text-decoration-color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roster > li,
+  .card,
+  .arrow {
+    transition: none;
+  }
+}
