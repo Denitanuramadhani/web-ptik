@@ -297,6 +297,7 @@ h3,
   gap: var(--gap);
   padding-block: 2.5rem;
   border-top: 1px solid var(--line);
+  scroll-margin-top: 6rem;
 }
 
 .project-text {
@@ -305,12 +306,56 @@ h3,
   gap: 1rem;
 }
 
-.project h3 {
+.project :is(h2, h3) {
   font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .project p {
   color: var(--muted);
+}
+
+.project-more {
+  justify-self: start;
+  padding: 0.75rem 1.5rem;
+  color: var(--text);
+  font-weight: 500;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.project-more:hover {
+  color: var(--ink);
+  background-color: var(--text);
+}
+
+.page-head {
+  padding-top: 2rem;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.spec dt {
+  color: var(--muted);
+}
+
+.spec dd {
+  margin: 0;
+}
+
+.spec a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.spec a:hover {
+  text-decoration-color: var(--text);
 }
 
 /* A short accent dash marks each point. */
@@ -480,7 +525,8 @@ h3,
   transition: color 160ms ease-out, background-color 160ms ease-out;
 }
 
-.topnav-links a:hover {
+.topnav-links a:hover,
+.topnav-links a[aria-current="page"] {
   color: var(--text);
   background-color: var(--line);
 }
